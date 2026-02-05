@@ -17,6 +17,12 @@ brew install ekctl
 npx skills add mcoquet/mac-calendar-ekctl -g
 ```
 
+## Updating
+
+```bash
+npx skills add mcoquet/mac-calendar-ekctl -g
+```
+
 ## What it does
 
 This skill enables Claude Code to manage your macOS calendars and reminders. Just ask things like:
