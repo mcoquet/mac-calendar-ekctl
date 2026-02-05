@@ -7,6 +7,15 @@ description: macOS calendar and reminder management via CLI using EventKit. Use 
 
 CLI tool for managing macOS Calendar events and Reminders using EventKit.
 
+## Installation
+
+```bash
+brew tap schappim/ekctl
+brew install ekctl
+```
+
+Requires macOS 13.0 (Ventura) or later. Grant Calendar and Reminders permissions when prompted.
+
 ## Quick Reference
 
 ```bash
