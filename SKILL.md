@@ -74,3 +74,37 @@ Examples:
 ## Output
 
 All commands return JSON with `"status": "success"` or `"status": "error"`.
+
+## Time Management Best Practices
+
+Follow these rules when helping users manage their calendar:
+
+### Finding Available Slots
+
+- **Check ALL calendars** when looking for free time—list calendars first, then query events from each one for the relevant time range
+- **Look at the full week** when suggesting times, not just the requested day
+- **Avoid fragmented gaps**—don't suggest a 30-min slot between two meetings; prefer contiguous free blocks
+- **Respect working hours**—default to 9 AM - 6 PM unless the user specifies otherwise
+- **Protect lunch**—avoid scheduling over 12 PM - 1 PM unless explicitly requested
+
+### Scheduling Events
+
+- **Add buffer time**—leave 10-15 minutes between meetings for context switching
+- **Default to shorter durations**—suggest 30 minutes for meetings unless the user specifies longer
+- **Group meetings together**—when suggesting times, prefer slots adjacent to existing meetings to preserve larger focus blocks
+- **Morning for focus, afternoon for meetings**—when the user has flexibility, suggest meetings in the afternoon to protect morning deep work time
+
+### Reminders
+
+- **Set appropriate lead times** based on task type:
+  - Video/phone calls: 5 minutes before
+  - In-person meetings: 15-30 minutes before (account for travel)
+  - Deadlines/tasks: 1 day before
+- **Include travel time** for in-person meetings—ask about location and add buffer accordingly
+
+### Weekly Review
+
+When asked about schedule or availability:
+- Summarize the week's commitments
+- Highlight unusually busy days
+- Note large free blocks available for deep work
