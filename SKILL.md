@@ -56,9 +56,51 @@ ekctl alias remove work
 2. **Set aliases** for frequently used calendars: `ekctl alias set work <id>`
 3. **Use aliases** in commands: `ekctl list events --calendar work --from ... --to ...`
 
+## Quick Reminder Workflow
+
+Adding a reminder requires a list ID. Here's the fastest path:
+
+```bash
+# 1. Find reminder lists (look for "type": "reminder")
+ekctl list calendars
+
+# 2. Add reminder with the list ID
+ekctl add reminder --list "<LIST-ID>" --title "Do the thing" --due "2026-02-17T09:00:00Z"
+```
+
+**Choosing between multiple lists**: Users often have multiple "Reminders" lists from different sources (iCloud, Exchange, etc.). Prefer **iCloud** for personal reminders as it syncs across Apple devices.
+
+**Pro tip**: Set an alias for your default reminder list to skip the lookup:
+```bash
+ekctl alias set reminders "YOUR-ICLOUD-REMINDERS-UUID"
+# Then use: ekctl add reminder --list reminders --title "..."
+```
+
+## Required Parameters
+
+These parameters are **mandatory** (not optional):
+
+| Command | Required |
+|---------|----------|
+| `add reminder` | `--list`, `--title` |
+| `add event` | `--calendar`, `--title`, `--start`, `--end` |
+| `list events` | `--calendar`, `--from`, `--to` |
+| `list reminders` | `--list` |
+
 ## ISO8601 Date Format
 
-All dates use ISO8601 format: `YYYY-MM-DDTHH:MM:SSZ`
+All dates **MUST** include the Z suffix: `YYYY-MM-DDTHH:MM:SSZ`
+
+⚠️ **Common mistake**: Dates without `Z` will fail silently or error.
+
+```bash
+# ❌ WRONG - these will fail
+--due "2026-02-17"
+--due "2026-02-17T09:00:00"
+
+# ✅ CORRECT - always include Z
+--due "2026-02-17T09:00:00Z"
+```
 
 Examples:
 - `2026-02-03T09:00:00Z` - 9 AM UTC on Feb 3, 2026

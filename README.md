@@ -42,21 +42,35 @@ This skill enables Claude Code to manage your macOS calendars and reminders. Jus
 ## ekctl Quick Reference
 
 ```bash
-# List all calendars
+# List all calendars and reminder lists
 ekctl list calendars
 
-# List events
+# List events (--calendar, --from, --to are required)
 ekctl list events --calendar <ID> --from 2026-02-01T00:00:00Z --to 2026-02-07T23:59:59Z
 
-# Add an event
+# Add an event (--calendar, --title, --start, --end are required)
 ekctl add event --calendar <ID> --title "Meeting" --start 2026-02-03T09:00:00Z --end 2026-02-03T10:00:00Z
 
-# Add a reminder
+# Add a reminder (--list, --title are required)
 ekctl add reminder --list <ID> --title "Call mom"
+ekctl add reminder --list <ID> --title "Pay bills" --due 2026-02-05T17:00:00Z
 
 # Set up aliases for easier use
 ekctl alias set work <calendar-id>
-ekctl alias set personal <reminder-list-id>
+ekctl alias set reminders <reminder-list-id>
+```
+
+### Date Format
+
+All dates **must** use ISO8601 format with the Z suffix:
+
+```bash
+# ✅ Correct
+--due 2026-02-17T09:00:00Z
+
+# ❌ Wrong (missing Z or time)
+--due 2026-02-17
+--due 2026-02-17T09:00:00
 ```
 
 ## License
